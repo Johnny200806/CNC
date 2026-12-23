@@ -30,9 +30,15 @@ Diseño y construcción de una máquina CNC multifuncional de **5 ejes** con sis
 
 ---
 
-## 4. Reglas de trabajo multi-agente (Antigravity, Claude Code, Codex)
+## 4. Reglas de trabajo multi-agente (Antigravity, Codex, Claude)
 1. **Fuente única de verdad:** Antes de proponer cambios, lee `PROGRESS.md` y la documentación relevante en `docs/`.
 2. **Coherencia técnica:** Todo código, cálculo o diagrama debe respetar el hardware definido en la Sección 2.
 3. **Actualización obligatoria:** Al finalizar cualquier tarea relevante, actualiza `PROGRESS.md` registrando qué se completó, qué decisiones se tomaron y cuál es el siguiente paso.
-4. **Sin edición simultánea:** Trabaja sobre un subsistema a la vez y prepara cambios limpios para hacer `git commit` por tarea.
+4. **Cierre y sincronización automática con Git (Obligatorio):**
+   - Antes de empezar a editar, ejecuta `git status` para verificar que el árbol de trabajo esté limpio y que no haya cambios sin guardar de otro agente.
+   - Al terminar una tarea y verificar que los cambios son correctos (y tras actualizar `PROGRESS.md`), ejecuta automáticamente:
+     1. `git add .`
+     2. `git commit -m "<tipo>: <resumen breve del cambio>"` (usando prefijos como `docs:`, `feat:`, `fix:`, `bom:`, `config:`).
+     3. `git push`
+   - **Seguridad:** Antes de hacer `git add .`, verifica que no existan archivos con claves/credenciales (`.env`, tokens) ni binarios CAD pesados sin listar en `.gitignore`.
 5. **Idioma:** Documentación y comentarios técnicos en español; nombres de archivos, variables y código en inglés o convención estándar de LinuxCNC/ROS 2.
